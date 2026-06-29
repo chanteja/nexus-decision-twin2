@@ -1,0 +1,15 @@
+# Vercel installs runtime dependencies from this file at the repository root.
+# Mirrors backend/requirements.txt (the runtime deps). The backend itself is
+# unchanged and imported via index.py.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+httpx>=0.26,<0.28
+mangum>=0.17
+segno>=1.6
+# AWS DynamoDB durable store. Imported lazily by forward_ledger.dynamo_store and
+# ONLY mounted when NEXUS_DDB_TABLE is set (see forward_ledger/store.build_store).
+# Present here so DynamoDB is a flip-the-env-var switch on Vercel; when the var is
+# unset the store falls back to the file/demo path and boto3 is never imported, so
+# existing behaviour is unchanged.
+boto3>=1.34,<2.0
